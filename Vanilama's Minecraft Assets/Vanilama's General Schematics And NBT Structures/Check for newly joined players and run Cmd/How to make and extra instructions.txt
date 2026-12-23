@@ -1,0 +1,39 @@
+# Setup
+1. <:Impulse_Command_Block:1374505856858849432> Create scoreboard
+⁨⁨⁨⁨⁨⁨⁨⁨⁨```/scoreboard objectives add FirstJoin dummy```⁩⁩⁩⁩⁩⁩⁩⁩⁩
+You can give it any name i named it FirstJoin in this case.
+
+2. <:Impulse_Command_Block:1374505856858849432> (**For Debugging**)
+⁨⁨⁨⁨⁨⁨⁨⁨⁨```scoreboard objectives setdisplay sidebar FirstJoin```⁩⁩⁩⁩⁩⁩⁩⁩⁩
+for the purpose of testing our creation I recommend you display your scoreboard as well.
+
+# Main
+
+1. <:Repeating_Command_Block:1374505883618381955>  Detecting Join
+⁨⁨⁨⁨⁨⁨⁨⁨⁨```/execute as @a unless score @s FirstJoin matches 1.. run title @s title [{text:"Welcome "},{object:atlas,atlas:"minecraft:blocks",sprite:"minecraft:block/grass_block_side"}]```⁩⁩⁩⁩⁩⁩⁩⁩⁩
+you can put any command you want to be run after ⁨⁨⁨⁨⁨⁨⁨⁨⁨```/execute as @a unless score @s FirstJoin matches 1.. run```⁩⁩⁩⁩⁩⁩⁩⁩⁩i used /title in this case.
+
+
+2. <:Chain_command_block:1374505843780878467>  remove from detection (**this command has to be chained with the previous and must be set to conditional see 2nd image below if you don't understand**)
+⁨⁨⁨⁨⁨⁨⁨⁨⁨```/execute as @a unless score @s FirstJoin matches 1.. run scoreboard players set @s FirstJoin 1```⁩⁩⁩⁩⁩⁩⁩⁩⁩
+this makes it so that the player doesnt get detected as FirstJoin anymore 
+
+# Finishing touches
+
+1. <:Impulse_Command_Block:1374505856858849432> Chat output
+⁨⁨⁨⁨⁨⁨⁨⁨⁨```/gamerule command_block_output false```⁩⁩⁩⁩⁩⁩⁩⁩⁩
+if you run this the chat wont show that the commands were run. 
+
+2. <:Impulse_Command_Block:1374505856858849432> remove scoreboard Display
+⁨⁨⁨⁨⁨⁨⁨⁨⁨```scoreboard objectives setdisplay sidebar```⁩⁩⁩⁩⁩⁩⁩⁩⁩
+run this if you ran the Debugging command in setup before
+
+# Extras
+
+1.  <:Impulse_Command_Block:1374505856858849432> make yourself a FirstJoiner
+⁨⁨⁨⁨```/scoreboard players reset @p FirstJoin```⁩⁩⁩
+this is useful for testing if your command gets run⁩
+
+
+# And Voila We're Done.
+## now every time someone new joins the command we set gets run in this case the title will be displayed
